@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #c8a96b;
+  --color-secondary: #e8cfc8;
+  --color-accent: #b88a5a;
+  --color-background: #fcf8f4;
+  --color-surface: #fff8f5;
+  --color-surface-alt: #ffffff;
+  --color-surface-deep: #f5ece6;
+  --color-text-primary: #241c18;
+  --color-text-secondary: #72625a;
+  --color-text-light: #9c8f88;
+  --color-detail: #eadfd8;
+  --color-border: #efe5df;
+  --color-button-hover: #a57b4f;
+  --color-dark-soft: #2d2420;
+
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "Manrope", sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-2xl: 40px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 10px 30px rgba(36, 28, 24, 0.06);
+  --shadow-medium: 0 20px 60px rgba(36, 28, 24, 0.08);
+  --shadow-large: 0 30px 80px rgba(36, 28, 24, 0.12);
+
+  --transition-fast: 220ms ease;
+  --transition-base: 320ms ease;
+  --transition-slow: 450ms ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(232, 207, 200, 0.22), transparent 32%),
+    radial-gradient(circle at top right, rgba(200, 169, 107, 0.08), transparent 22%),
+    var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*::selection {
+  background: rgba(200, 169, 107, 0.22);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Heading font utility — elimina style={{ fontFamily }} inline nos componentes */
+.font-heading {
+  font-family: var(--font-heading);
+  font-feature-settings: "liga" 1, "kern" 1, "dlig" 1;
+}
+
+/* Garante que âncoras com id não fiquem atrás do header sticky */
+section[id],
+div[id],
+footer[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Cursor correto em elementos interativos */
+button,
+[role="button"],
+a {
+  cursor: pointer;
+}
+
+/* Will-change nos cards com hover para evitar tremido no mobile */
+.card-hover {
+  will-change: transform;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+}
+
+.section-space {
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
+
+@media (max-width: 768px) {
+  .section-space {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
